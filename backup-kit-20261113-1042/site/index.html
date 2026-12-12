@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgan Hale Homes | Example site made with Website Made Easy</title>
+<meta name="description" content="Example website: replace with one sentence on who you help, where, and how.">
+<meta property="og:title" content="Morgan Hale Homes">
+<meta property="og:description" content="Example website: replace with one sentence on who you help, where, and how.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1F3D36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/motion.css">
+</head>
+<body>
+<!-- Icons used on this page. Add more from library/icons.svg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div data-progress></div>
+
+<!-- SECTION: header -->
+<header class="site-header on-photo" data-header="hide">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Morgan Hale Homes, home">Morgan Hale</a>
+    <nav class="nav" aria-label="Main">
+      <a class="m-line" href="#homes">Homes</a>
+      <a class="m-line" href="#about">About</a>
+      <a class="m-line" href="#areas">Areas</a>
+      <a class="m-line" href="#faq">FAQ</a>
+      <a class="btn btn--light" href="#contact" data-magnetic>Let's talk<span class="arrow"><svg><use href="#i-arrow"/></svg></span></a>
+    </nav>
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<nav class="menu-panel" data-menu aria-label="Menu">
+  <a href="#homes">Homes</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#faq">FAQ</a>
+  <a class="btn btn--light" href="#contact">Let's talk<span class="arrow"><svg><use href="#i-arrow"/></svg></span></a>
+</nav>
+<!-- /SECTION -->
+
+<main id="main">
+<!-- SECTION: hero-photo -->
+<section class="hero-photo" id="top" aria-labelledby="hero-title">
+  <div class="bg" data-parallax="0.12">
+    <div class="ph" role="img" aria-label="Your hero photo"><svg><use href="#i-house"/></svg></div>
+  </div>
+  <div class="wrap inner">
+    <div class="row">
+      <p class="lede" data-reveal="blur">Helping families buy and sell homes in Cedar Hills and Harbor Point, with a plan you can see from day one.</p>
+      <div class="btn-row" data-reveal="blur" style="--d:.15s">
+        <a class="btn btn--light" href="#homes" data-magnetic>See homes<span class="arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn--line btn--plain" href="#contact">Book a call</a>
+      </div>
+    </div>
+    <h1 class="display d-xl" id="hero-title" data-split>Morgan Hale.</h1>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: band -->
+<div class="band" data-marquee data-speed="36" aria-label="Areas served">
+  <span>Cedar Hills</span><i></i><span>Harbor Point</span><i></i><span>Maple Grove</span><i></i><span>Willow Creek</span><i></i>
+</div>
+<!-- /SECTION -->
+
+<!-- SECTION: statement -->
+<section class="section statement">
+  <div class="wrap--narrow">
+    <span class="label" data-reveal>Hello</span>
+    <p style="margin-top:24px" data-split="words">Buying or selling a home is a big decision. You deserve someone who <span class="accent">explains every step</span> and answers the phone.</p>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: stats -->
+<section class="section--tight">
+  <div class="wrap">
+    <div class="stats" data-stagger>
+      <div><b data-count="12" data-suffix=" yrs"></b><span>helping buyers and sellers</span></div>
+      <div><b data-count="140" data-suffix="+"></b><span>families moved</span></div>
+      <div><b data-count="4"></b><span>neighbourhoods I know street by street</span></div>
+      <div><b data-count="24" data-suffix="h"></b><span>longest you'll wait for a reply</span></div>
+    </div>
+    <p class="muted" style="font-size:.8rem;margin-top:18px">Example numbers. Your site shows your own real numbers, or this section comes out.</p>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: listings -->
+<section class="section" id="homes" aria-labelledby="homes-title">
+  <div class="wrap">
+    <div class="head head--split">
+      <div class="stack"><span class="label" data-reveal>Homes</span><h2 id="homes-title" data-split="words">Homes for sale <span data-sweep>right now.</span></h2></div>
+      <p class="lede" data-reveal>Example homes. Replace these with your listings, or show your live listings from the Listing Concierge app with one line (see library/sections/listings.html).</p>
+    </div>
+    <div class="homes" data-stagger>
+      <a class="home" href="#contact">
+        <div class="frame m-zoom" style="aspect-ratio:4/3"><div class="ph"><svg><use href="#i-house"/></svg></div><span class="tag">Just listed</span></div>
+        <div><div class="price">$529,000</div><div class="addr">14 Willow Lane, Cedar Hills</div></div>
+        <div class="specs"><span><b>3</b> bd</span><span><b>2.5</b> ba</span><span><b>1,980</b> sqft</span></div>
+      </a>
+      <a class="home" href="#contact">
+        <div class="frame m-zoom" style="aspect-ratio:4/3"><div class="ph"><svg><use href="#i-house"/></svg></div><span class="tag">Open house</span></div>
+        <div><div class="price">$685,000</div><div class="addr">8 Cedar Court, Cedar Hills</div></div>
+        <div class="specs"><span><b>4</b> bd</span><span><b>3</b> ba</span><span><b>2,650</b> sqft</span></div>
+      </a>
+      <a class="home" href="#contact">
+        <div class="frame m-zoom" style="aspect-ratio:4/3"><div class="ph"><svg><use href="#i-house"/></svg></div><span class="tag">Price drop</span></div>
+        <div><div class="price">$415,000</div><div class="addr">22 Pier Street, Harbor Point</div></div>
+        <div class="specs"><span><b>2</b> bd</span><span><b>1</b> ba</span><span><b>960</b> sqft</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: services -->
+<section class="section dark" aria-labelledby="help-title">
+  <div class="wrap">
+    <div class="head center">
+      <span class="label" data-reveal>How I help</span>
+      <h2 id="help-title" data-split="words">Three ways to work together.</h2>
+    </div>
+    <div class="grid g3" data-stagger>
+      <article class="card m-glow" data-tilt><span class="ic"><svg><use href="#i-key"/></svg></span><h3>Buying</h3><p>A short list that fits your life, honest advice on every home, and a clear offer plan.</p></article>
+      <article class="card m-glow" data-tilt><span class="ic"><svg><use href="#i-chart"/></svg></span><h3>Selling</h3><p>Pricing from recent sales nearby, photos and video that show your home at its best, and weekly updates.</p></article>
+      <article class="card m-glow" data-tilt><span class="ic"><svg><use href="#i-chat"/></svg></span><h3>Advice</h3><p>Not ready yet? Ask anything. You'll get a straight answer and no pressure.</p></article>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: about -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <div class="frame" data-reveal="clip"><div class="ph" role="img" aria-label="Your portrait"><svg><use href="#i-house"/></svg></div></div>
+    <div class="body">
+      <span class="label" data-reveal>About</span>
+      <h2 id="about-title" data-split="words">Hi, I'm Morgan.</h2>
+      <p class="lede" data-reveal>Write two or three short paragraphs in your own voice: where you grew up, why you do this work, and what clients can count on. Real details beat big words.</p>
+      <p class="muted" data-reveal>Keep it about you and your service. Talk about homes and neighbourhoods, never about who a home or area is "right for".</p>
+      <p class="sign" data-reveal>Morgan Hale</p>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: areas -->
+<section class="section" id="areas" aria-labelledby="areas-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="head head--split">
+      <div class="stack"><span class="label" data-reveal>Areas</span><h2 id="areas-title" data-split="words">Where I work.</h2></div>
+      <p class="lede" data-reveal>A tile for each area you serve, with your own photo of it.</p>
+    </div>
+    <div class="areas" data-stagger>
+      <a class="area" href="#contact" data-tilt="4"><div class="ph"></div><div class="t"><b>Cedar Hills</b><span>Tree-lined streets, parks</span></div></a>
+      <a class="area" href="#contact" data-tilt="4"><div class="ph"></div><div class="t"><b>Harbor Point</b><span>Waterfront, walkable shops</span></div></a>
+      <a class="area" href="#contact" data-tilt="4"><div class="ph"></div><div class="t"><b>Maple Grove</b><span>Newer homes, big yards</span></div></a>
+      <a class="area" href="#contact" data-tilt="4"><div class="ph"></div><div class="t"><b>Willow Creek</b><span>Trails and quiet roads</span></div></a>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: steps -->
+<section class="section dark" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="head"><span class="label" data-reveal>How it works</span><h2 id="steps-title" data-split="words">From first call to keys.</h2></div>
+    <div class="steps" data-stagger>
+      <div class="step"><h3>Talk</h3><p>A free call about what you want and when.</p></div>
+      <div class="step"><h3>Plan</h3><p>A written plan: price, timing and next steps.</p></div>
+      <div class="step"><h3>Go</h3><p>Viewings or listing, with updates every week.</p></div>
+      <div class="step"><h3>Close</h3><p>Every form explained, through to moving day.</p></div>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: quote -->
+<section class="section">
+  <figure class="wrap quote" data-reveal="blur">
+    <blockquote>"Your client's real words go here, with their permission."</blockquote>
+    <figcaption><b>Client's first name</b>Bought in Cedar Hills</figcaption>
+  </figure>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: faq -->
+<section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="wrap--narrow">
+    <div class="head"><span class="label" data-reveal>FAQ</span><h2 id="faq-title" data-split="words">Good questions.</h2></div>
+    <div class="faq" data-stagger>
+      <details><summary>How much does it cost to work with you?<i></i></summary><p>Answer the way you'd answer on the phone, in two or three sentences.</p></details>
+      <details><summary>How long does buying usually take?<i></i></summary><p>Give an honest range and what changes it.</p></details>
+      <details><summary>Do I need to be pre-approved first?<i></i></summary><p>Explain why it helps and who can help them get it.</p></details>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+
+<!-- SECTION: cta -->
+<section class="section--tight" id="contact" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta" data-reveal="scale">
+      <span class="label" style="color:inherit">Let's talk</span>
+      <h2 id="cta-title" data-split="words">Ready when you are.</h2>
+      <p class="lede">A free 20-minute call. You'll leave with a clear next step, whether or not we work together.</p>
+      <div class="btn-row">
+        <a class="btn" href="mailto:hello@example.com" data-magnetic>Book a call<span class="arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="text-link m-line" href="tel:+15555550100">(555) 555-0100</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /SECTION -->
+</main>
+
+<!-- SECTION: footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack"><a class="logo" href="#top">Morgan Hale</a><p style="color:var(--on-dark-muted);max-width:32ch">Real estate agent in Cedar Hills and Harbor Point. Brokerage name and license number go here.</p></div>
+      <div><h4>Explore</h4><a href="#homes">Homes</a><a href="#about">About</a><a href="#areas">Areas</a></div>
+      <div><h4>Contact</h4><a href="mailto:hello@example.com">hello@example.com</a><a href="tel:+15555550100">(555) 555-0100</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><a href="#">Facebook</a></div>
+    </div>
+    <div class="fine"><span>© <span data-year></span> Morgan Hale. Equal Housing Opportunity.</span><span>Made with Website Made Easy</span></div>
+  </div>
+  <div class="giant" aria-hidden="true">MORGAN HALE</div>
+</footer>
+<!-- /SECTION -->
+
+<script src="assets/motion.js"></script>
+</body>
+</html>

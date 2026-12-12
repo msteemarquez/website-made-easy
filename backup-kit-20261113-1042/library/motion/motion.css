@@ -1,0 +1,93 @@
+/* Website Made Easy: motion library styles. Load after base.css:
+   <link rel="stylesheet" href="library/motion/motion.css">
+   Everything here only hides things when JavaScript is running (html.js), so a page never shows up blank. */
+
+:root {
+  --m-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --m-dur: .9s;
+}
+
+/* ---------- reveal (data-reveal="up | fade | blur | left | right | scale | clip") ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--m-dur) var(--m-ease) var(--d, 0s), transform var(--m-dur) var(--m-ease) var(--d, 0s),
+    filter var(--m-dur) var(--m-ease) var(--d, 0s), clip-path 1.2s var(--m-ease-io) var(--d, 0s);
+  will-change: opacity, transform;
+}
+.js [data-reveal=""], .js [data-reveal="up"] { transform: translateY(28px); }
+.js [data-reveal="blur"] { transform: translateY(18px); filter: blur(10px); }
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal="scale"] { transform: scale(.94); }
+.js [data-reveal="clip"] { opacity: 1; clip-path: inset(0 0 100% 0); }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- split: letters or words rise one by one ---------- */
+.m-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
+.m-w > span { display: inline-block; }
+.js [data-split] .m-w > span {
+  transform: translateY(105%);
+  transition: transform 1s var(--m-ease) calc(var(--d, 0s) + var(--i) * var(--split-step, .035s));
+}
+.js [data-split="words"] .m-w > span { --split-step: .07s; }
+.js [data-split].is-in .m-w > span { transform: none; }
+
+/* ---------- sweep: a word fills with the accent colour from left to right ---------- */
+.js [data-sweep] {
+  background: linear-gradient(90deg, var(--sweep-to, var(--accent)) 50%, var(--sweep-from, currentColor) 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position 1.4s var(--m-ease-io) var(--d, .2s);
+}
+.js [data-sweep].is-in { background-position: 0 0; }
+.reduce-motion [data-sweep] { color: var(--sweep-to, var(--accent)); background: none; }
+
+/* ---------- draw: SVG lines draw themselves (data-draw on the svg) ---------- */
+.js [data-draw] :is(path, line, polyline, circle, rect) {
+  stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000);
+  transition: stroke-dashoffset 2s var(--m-ease-io) var(--d, 0s);
+}
+.js [data-draw].is-in :is(path, line, polyline, circle, rect) { stroke-dashoffset: 0; }
+
+/* ---------- marquee: a row that scrolls forever ---------- */
+[data-marquee] { overflow: hidden; }
+.m-row { display: flex; width: max-content; animation: m-scroll var(--speed, 30s) linear infinite; }
+.m-row.m-rev { animation-direction: reverse; }
+[data-marquee]:hover .m-row { animation-play-state: paused; }
+.m-track { display: flex; align-items: center; gap: var(--mq-gap, 3rem); padding-right: var(--mq-gap, 3rem); flex: none; }
+@keyframes m-scroll { to { transform: translateX(-50%); } }
+
+/* ---------- parallax, tilt and magnetic (moved by motion.js) ---------- */
+[data-parallax] { will-change: transform; }
+[data-tilt] { transition: transform .5s var(--m-ease), box-shadow .5s var(--m-ease); transform-style: preserve-3d; }
+[data-tilt]:hover { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35); }
+[data-tilt].m-glow { background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .10), transparent 45%); }
+[data-magnetic] { transition: transform .35s var(--m-ease); }
+
+/* ---------- progress bar (data-progress) ---------- */
+[data-progress] { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 100; }
+
+/* ---------- photo hover: a slow zoom inside its frame (class m-zoom on the frame) ---------- */
+.m-zoom { overflow: hidden; }
+.m-zoom img { transition: transform 1.2s var(--m-ease); }
+.m-zoom:hover img { transform: scale(1.06); }
+
+/* ---------- link underline that grows (class m-line) ---------- */
+.m-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--m-ease); text-decoration: none; }
+.m-line:hover, .m-line:focus-visible { background-size: 100% 1px; }
+
+/* ---------- float: a gentle up and down (class m-float) ---------- */
+.m-float { animation: m-float 6s var(--m-ease-io) infinite; }
+@keyframes m-float { 50% { transform: translateY(-10px); } }
+
+/* ---------- pulse dot: a live or "new" signal (class m-pulse) ---------- */
+.m-pulse { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.m-pulse::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--accent); animation: m-ping 2s var(--m-ease) infinite; }
+@keyframes m-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+/* ---------- reduce motion: everything visible and still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.reduce-motion [data-reveal], .reduce-motion [data-split] .m-w > span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+.reduce-motion .m-row { animation: none; }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-Step Checklist | Website Made Easy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../library/tokens.css">
+<link rel="stylesheet" href="../library/base.css">
+<style>
+.top { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: 1.5rem; }
+.progress { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.progress .in { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.progress .bar { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.progress .bar span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .4s; }
+.progress .n { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.4rem; }
+.jump a { text-decoration: none; border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 7px 14px; font-size: .88rem; font-weight: 600; }
+.part { margin-top: 3rem; scroll-margin-top: 70px; }
+.ph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.part h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.pc { font-size: .85rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pc.full { color: var(--brand); }
+.part > p { color: var(--muted); margin-top: .3rem; }
+.steps-list { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 10px; }
+.steps-list li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: opacity .3s; }
+.steps-list input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand); cursor: pointer; }
+.steps-list li.done { opacity: .6; }
+.steps-list li.done b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.steps-list b { display: flex; gap: 10px; align-items: baseline; font-size: 1.02rem; }
+.steps-list .n { font-size: .75rem; font-weight: 800; color: var(--accent); min-width: 1.6em; }
+.steps-list p { color: var(--muted); font-size: .95rem; margin-top: 4px; line-height: 1.55; }
+.steps-list p b { display: inline; font-size: inherit; color: var(--ink); }
+code { font: .86em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 6px; border-radius: 6px; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 4rem 0 5rem; }
+.tools button { border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+@media print { .progress, .jump, .tools { display: none; } .steps-list li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="progress"><div class="wrap in"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span class="n" id="n">0 of {{TOTAL}} done</span></div></div>
+<main class="wrap--narrow">
+  <header class="top">
+    <span class="label">Website Made Easy</span>
+    <h1 style="margin-top:18px">Step by step, start to launch.</h1>
+    <p class="lede" style="margin-top:16px">Everything from your download link to a launched client website, in {{TOTAL}} steps. Tick each one as you go; your progress is saved on this computer. Parts 3 to 7 repeat for every client: tap <b>Start a new client</b> at the bottom to clear them.</p>
+    <nav class="jump" aria-label="Parts">{{NAV}}</nav>
+  </header>
+  {{BODY}}
+  <div class="tools">
+    <button type="button" id="newClient">Start a new client (clear parts 3 to 7)</button>
+    <button type="button" id="print">Print</button>
+  </div>
+</main>
+<script>
+(function () {
+  var KEY = "wme-step-by-step", boxes = Array.prototype.slice.call(document.querySelectorAll(".steps-list input"));
+  var saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  boxes.forEach(function (b, i) { b.checked = saved.indexOf(i) > -1; b.addEventListener("change", save); });
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (x, j) { return x.checked ? j : -1; }).filter(function (j) { return j > -1; }))); } catch (e) {}
+    update();
+  }
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById("bar").style.width = (n / boxes.length * 100) + "%";
+    document.getElementById("n").textContent = n + " of " + boxes.length + " done";
+    boxes.forEach(function (b) { b.closest("li").classList.toggle("done", b.checked); });
+    document.querySelectorAll(".part").forEach(function (p) {
+      var bs = p.querySelectorAll("input"), d = Array.prototype.filter.call(bs, function (b) { return b.checked; }).length, pc = p.querySelector(".pc");
+      pc.textContent = d + " / " + bs.length; pc.classList.toggle("full", d === bs.length);
+    });
+  }
+  document.getElementById("newClient").addEventListener("click", function () {
+    var b = this;
+    if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Tap again to clear parts 3 to 7"; setTimeout(function () { delete b.dataset.armed; b.textContent = "Start a new client (clear parts 3 to 7)"; }, 3000); return; }
+    var keep = document.querySelectorAll("#part1 input, #part2 input").length;
+    boxes.forEach(function (x, i) { if (i >= keep) x.checked = false; });
+    delete b.dataset.armed; b.textContent = "Start a new client (clear parts 3 to 7)"; save();
+    document.getElementById("part3").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  update();
+})();
+</script>
+</body>
+</html>

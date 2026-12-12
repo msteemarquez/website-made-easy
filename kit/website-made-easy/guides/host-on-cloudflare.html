@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host on Cloudflare | Website Made Easy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../library/tokens.css">
+<link rel="stylesheet" href="../library/base.css">
+<style>
+.top { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: 1.5rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.4rem; }
+.facts span { border: 1px solid var(--line); background: var(--paper-2); border-radius: 999px; padding: 7px 14px; font-size: .9rem; font-weight: 600; }
+.progress { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.progress .in { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.progress .bar { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.progress .bar span { display: block; height: 100%; width: 0; background: var(--brand); transition: width .4s; }
+.progress .n { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.part { margin-top: 3rem; }
+.part > h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.part > p { color: var(--muted); margin-top: .4rem; max-width: 62ch; }
+.steps-list { list-style: none; padding: 0; margin-top: 1.4rem; display: grid; gap: 10px; }
+.steps-list li { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.steps-list input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand); cursor: pointer; }
+.steps-list li.done { opacity: .62; }
+.steps-list li.done b { text-decoration: line-through; text-decoration-thickness: 1px; }
+.steps-list b { display: block; font-size: 1.02rem; }
+.steps-list p { color: var(--muted); font-size: .95rem; margin-top: 4px; line-height: 1.55; }
+.btnname { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--accent) 16%, transparent); padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
+code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 6px; border-radius: 6px; }
+.tip { margin-top: 12px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--paper-2); border-radius: 0 12px 12px 0; font-size: .95rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--paper-2); border-radius: 14px; overflow: hidden; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.end { margin: 4rem 0 5rem; }
+</style>
+</head>
+<body>
+<div class="progress"><div class="wrap in"><div class="bar" aria-hidden="true"><span id="bar"></span></div><span class="n" id="n">0 steps done</span></div></div>
+<main class="wrap--narrow">
+  <header class="top">
+    <span class="label">Website Made Easy</span>
+    <h1 style="margin-top:18px">Host a site on Cloudflare.</h1>
+    <p class="lede" style="margin-top:16px">Put a client's website online for free with Cloudflare Pages, then connect their own domain. Tick each step as you go; your ticks are saved on this computer. Button names are shown <span class="btnname">like this</span>.</p>
+    <div class="facts"><span>Free plan</span><span>About 15 minutes</span><span>No code</span><span>Steps checked against Cloudflare's guide, Nov 2026</span></div>
+  </header>
+
+  <section class="part">
+    <h2>1. Get the site ready</h2>
+    <p>Do this on your computer before you open Cloudflare.</p>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>Run the final checklist</b><p>Tell Claude: <code>Run the final checklist for &lt;client&gt;</code>. It checks phone and desktop layouts, links, photos, contrast and leftover example text.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Find the client's site folder</b><p>It's <code>clients/&lt;client&gt;/site</code>. Open it and check <code>index.html</code> sits right inside it (not inside another folder). This folder is the whole website.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Decide whose account it goes in</b><p>Best practice: the client's own Cloudflare account, so they own their website. Make it together on a call, or ask them to make one and add you as a member (in Cloudflare: <span class="btnname">Manage account</span> → <span class="btnname">Members</span>).</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>2. Create the Cloudflare account</h2>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>Sign up</b><p>Go to <code>dash.cloudflare.com/sign-up</code>, enter the email and a password, then confirm the email Cloudflare sends.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Skip any domain set-up for now</b><p>If Cloudflare asks to add a domain straight away, you can skip it. The site goes live first; the domain comes in part 5.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>3. Upload the website</h2>
+    <p>Cloudflare calls this "Direct Upload" with drag and drop.</p>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>Open Workers &amp; Pages</b><p>In the dashboard's left menu, select <span class="btnname">Workers &amp; Pages</span> (it may be under <span class="btnname">Compute</span>).</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Start a new site</b><p>Select <span class="btnname">Create application</span>, then <span class="btnname">Get started</span> next to <span class="btnname">Drag and drop your files</span>.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Name the project</b><p>Use the business name in lowercase with dashes, like <code>bayside-bakery</code>. It becomes the free address <code>bayside-bakery.pages.dev</code> (Cloudflare adds a few letters if the name is taken).</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Drop in the site folder</b><p>Drag the client's <code>site</code> folder (or a zip of it) into the upload box. Wait until every file shows as uploaded. A red warning means a file is over 25 MB: make it smaller and upload again.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Deploy</b><p>Select <span class="btnname">Deploy site</span>. After a few seconds you get the live address.</p></div></li>
+    </ol>
+    <p class="tip">Upload the <b>site</b> folder only, never the whole kit. The kit's other folders (intake, guides, other clients) must not go online.</p>
+  </section>
+
+  <section class="part">
+    <h2>4. Check it live</h2>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>Open the pages.dev address on a phone and a computer</b><p>Scroll the whole page. Check the photos load, the menu opens and every button goes somewhere.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Test the contact links and form</b><p>Tap the phone and email links. Send a test message through the form (see "Contact form" in PUBLISH.md) and check it arrives.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Send the address to the client</b><p>They can review the live site before the domain is connected.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>5. Connect the client's domain</h2>
+    <p>Pick the row that matches the client, then do the steps below it.</p>
+    <table>
+      <thead><tr><th>The client…</th><th>Do this</th></tr></thead>
+      <tbody>
+        <tr><td>has no domain yet</td><td>Buy one in Cloudflare: <span class="btnname">Domain Registration</span> → <span class="btnname">Register Domains</span>. It's ready for Pages straight away. Then do steps 5c and 5d.</td></tr>
+        <tr><td>bought it elsewhere (GoDaddy, Namecheap, Squarespace…) and wants <code>bakery.com</code> to work</td><td>Move the domain's nameservers to Cloudflare: steps 5a to 5d. The domain stays registered where it is.</td></tr>
+        <tr><td>bought it elsewhere and only wants <code>www.bakery.com</code>, without moving nameservers</td><td>Steps 5c and 5d, then add the CNAME record from step 5e at their domain company.</td></tr>
+      </tbody>
+    </table>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>5a. Add the domain to Cloudflare</b><p>In the dashboard, select <span class="btnname">Add a domain</span> (sometimes <span class="btnname">Onboard a domain</span>), type the domain, choose the <b>Free</b> plan and continue. Cloudflare shows two nameservers, like <code>ana.ns.cloudflare.com</code>.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>5b. Change the nameservers where the domain was bought</b><p>Log in to the domain company, find <b>Nameservers</b> (often under DNS or Domain settings), choose custom nameservers and paste Cloudflare's two. Save. It can take from a few minutes to 24 hours; Cloudflare emails when the domain is active.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>5c. Attach the domain to the site</b><p>Go to <span class="btnname">Workers &amp; Pages</span> → the client's project → <span class="btnname">Custom domains</span> → <span class="btnname">Set up a domain</span>. Type the domain (for example <code>bakery.com</code>) and select <span class="btnname">Continue</span>, then confirm. Cloudflare adds the DNS record and the padlock (https) for you.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>5d. Add the www version too</b><p>Repeat 5c with <code>www.bakery.com</code>, so both addresses work.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>5e. Only if you didn't move the nameservers</b><p>At the domain company, add a DNS record: type <b>CNAME</b>, name <b>www</b>, value <b>your-project.pages.dev</b>. Always do 5c first: a CNAME added before 5c shows a "522" error.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>6. Update the site later</h2>
+    <ol class="steps-list">
+      <li><input type="checkbox" aria-label="Done"><div><b>Make the change with Claude</b><p>Say what to change in plain words, then check it by opening <code>index.html</code> on your computer.</p></div></li>
+      <li><input type="checkbox" aria-label="Done"><div><b>Upload a new version</b><p>Open the project in <span class="btnname">Workers &amp; Pages</span>, select <span class="btnname">Create a new deployment</span>, choose <b>Production</b>, drag in the whole <code>site</code> folder again and select <span class="btnname">Save and Deploy</span>. Always upload the whole folder, not just the changed file.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <h2>If something goes wrong</h2>
+    <table>
+      <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>"Not found" or a blank page</td><td>The upload had the wrong folder level. <code>index.html</code> must be at the top of what you upload. Upload the <code>site</code> folder itself.</td></tr>
+        <tr><td>Photos missing online but fine on your computer</td><td>File names must match exactly, including capitals (<code>Hero.jpg</code> isn't <code>hero.jpg</code>). Ask Claude to check the image names.</td></tr>
+        <tr><td>Error 522 on the domain</td><td>The CNAME was added before step 5c. Do 5c in Cloudflare, then wait a few minutes.</td></tr>
+        <tr><td>Domain still "pending"</td><td>Nameserver changes can take up to 24 hours. Check the two nameservers were pasted exactly.</td></tr>
+        <tr><td>"Not secure" warning</td><td>The padlock can take a few minutes after the domain becomes active. Wait, then reload.</td></tr>
+        <tr><td>Upload refused</td><td>Drag and drop takes up to 1,000 files, each under 25 MB. Ask Claude to shrink large images.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="end">
+    <a class="btn" href="https://developers.cloudflare.com/pages/get-started/direct-upload/">Cloudflare's own guide<span class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></a>
+    <p class="muted" style="margin-top:14px;font-size:.9rem">Cloudflare sometimes renames menus. If a button isn't where this guide says, search the dashboard for it, or tell Claude what you see on the screen.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var KEY = "wme-cloudflare-steps", boxes = Array.prototype.slice.call(document.querySelectorAll(".steps-list input"));
+  var saved = []; try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById("bar").style.width = (n / boxes.length * 100) + "%";
+    document.getElementById("n").textContent = n + " of " + boxes.length + " steps done";
+    boxes.forEach(function (b) { b.closest("li").classList.toggle("done", b.checked); });
+  }
+  boxes.forEach(function (b, i) {
+    b.checked = saved.indexOf(i) > -1;
+    b.addEventListener("change", function () {
+      try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (x, j) { return x.checked ? j : -1; }).filter(function (j) { return j > -1; }))); } catch (e) {}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>

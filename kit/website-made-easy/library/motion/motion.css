@@ -1,0 +1,186 @@
+/* Website Made Easy: motion library styles. Load after base.css:
+   <link rel="stylesheet" href="assets/motion.css">
+   Everything here only hides things when JavaScript is running (html.js), so a page never shows up blank.
+   --m-slow multiplies every duration and delay (the motion menu's Slow-motion switch sets it to 3). */
+
+:root {
+  --m-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --m-slow: 1;
+  --m-dur: calc(.9s * var(--m-slow));
+  --m-delay: calc(var(--d, 0s) * var(--m-slow));
+}
+
+/* ---------- M01 to M06: reveal (data-reveal="up | blur | fade | left | right | scale | clip") ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--m-dur) var(--m-ease) var(--m-delay), transform var(--m-dur) var(--m-ease) var(--m-delay),
+    filter var(--m-dur) var(--m-ease) var(--m-delay), clip-path calc(1.2s * var(--m-slow)) var(--m-ease-io) var(--m-delay);
+  will-change: opacity, transform;
+}
+.js [data-reveal=""], .js [data-reveal="up"] { transform: translateY(28px); }
+.js [data-reveal="blur"] { transform: translateY(18px); filter: blur(10px); }
+.js [data-reveal="left"] { transform: translateX(-36px); }
+.js [data-reveal="right"] { transform: translateX(36px); }
+.js [data-reveal="scale"] { transform: scale(.94); }
+.js [data-reveal="clip"] { opacity: 1; clip-path: inset(0 0 100% 0); }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- M08, M09: letters or words rise one by one ---------- */
+.m-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
+.m-w > span { display: inline-block; }
+.js [data-split] .m-w > span {
+  transform: translateY(105%);
+  transition: transform calc(1s * var(--m-slow)) var(--m-ease) calc((var(--d, 0s) + var(--i) * var(--split-step, .035s)) * var(--m-slow));
+}
+.js [data-split="words"] .m-w > span { --split-step: .07s; }
+.js [data-split].is-in .m-w > span { transform: none; }
+
+/* ---------- M10: colour sweep ---------- */
+.js [data-sweep] {
+  background: linear-gradient(90deg, var(--sweep-to, var(--accent)) 50%, var(--sweep-from, currentColor) 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position calc(1.4s * var(--m-slow)) var(--m-ease-io) calc((var(--d, 0s) + .2s) * var(--m-slow));
+}
+.js [data-sweep].is-in { background-position: 0 0; }
+.reduce-motion [data-sweep] { color: var(--sweep-to, var(--accent)); background: none; }
+
+/* ---------- M12: line draws ---------- */
+.js [data-draw] :is(path, line, polyline, circle, rect) {
+  stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000);
+  transition: stroke-dashoffset calc(2s * var(--m-slow)) var(--m-ease-io) var(--m-delay);
+}
+.js [data-draw].is-in :is(path, line, polyline, circle, rect) { stroke-dashoffset: 0; }
+
+/* ---------- M28: marker highlight (<mark data-mark>) ---------- */
+[data-mark] { color: inherit; background: none; }
+.js [data-mark] {
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 38%, transparent) 58%) 0 0 / 0% 100% no-repeat;
+  transition: background-size calc(1.1s * var(--m-slow)) var(--m-ease-io) calc((var(--d, 0s) + .3s) * var(--m-slow));
+  padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.js [data-mark].is-in { background-size: 100% 100%; }
+
+/* ---------- M16: marquee ---------- */
+[data-marquee] { overflow: hidden; }
+.m-row { display: flex; width: max-content; animation: m-scroll calc(var(--speed, 30s) * var(--m-slow)) linear infinite; }
+.m-row.m-rev { animation-direction: reverse; }
+[data-marquee]:hover .m-row { animation-play-state: paused; }
+.m-track { display: flex; align-items: center; gap: var(--mq-gap, 3rem); padding-right: var(--mq-gap, 3rem); flex: none; }
+@keyframes m-scroll { to { transform: translateX(-50%); } }
+
+/* ---------- M13, M17, M18: parallax, tilt, magnetic (moved by motion.js) ---------- */
+[data-parallax] { will-change: transform; }
+[data-tilt] { transition: transform .5s var(--m-ease), box-shadow .5s var(--m-ease); transform-style: preserve-3d; }
+[data-tilt]:hover { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .35); }
+[data-tilt].m-glow { background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .10), transparent 45%); }
+[data-magnetic] { transition: transform .35s var(--m-ease); }
+
+/* ---------- M14: progress bar ---------- */
+[data-progress] { position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 100; }
+
+/* ---------- M19, M20: photo zoom, growing underline ---------- */
+.m-zoom { overflow: hidden; }
+.m-zoom img, .m-zoom .ph { transition: transform 1.2s var(--m-ease); }
+.m-zoom:hover img, .m-zoom:hover .ph { transform: scale(1.06); }
+.m-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--m-ease); text-decoration: none; }
+.m-line:hover, .m-line:focus-visible { background-size: 100% 1px; }
+
+/* ---------- M21, M22: float, live dot ---------- */
+.m-float { animation: m-float calc(6s * var(--m-slow)) var(--m-ease-io) infinite; }
+.m-float-x { animation: m-float-x calc(7s * var(--m-slow)) var(--m-ease-io) infinite; }
+@keyframes m-float { 50% { transform: translateY(-12px); } }
+@keyframes m-float-x { 50% { transform: translate(10px, -6px) rotate(2deg); } }
+.m-pulse { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.m-pulse::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid var(--accent); animation: m-ping calc(2s * var(--m-slow)) var(--m-ease) infinite; }
+@keyframes m-ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+/* ---------- M25: floating blobs (soft shapes drifting behind a section) ---------- */
+.m-blobs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.m-blobs i { position: absolute; width: 42%; aspect-ratio: 1; border-radius: 50%; filter: blur(40px); opacity: .55; background: var(--blob-1, var(--accent)); animation: m-blob calc(18s * var(--m-slow)) var(--m-ease-io) infinite alternate; }
+.m-blobs i:nth-child(1) { left: -8%; top: -10%; }
+.m-blobs i:nth-child(2) { right: -6%; top: 20%; width: 36%; background: var(--blob-2, var(--brand)); opacity: .35; animation-duration: calc(22s * var(--m-slow)); animation-delay: -6s; }
+.m-blobs i:nth-child(3) { left: 30%; bottom: -20%; width: 30%; background: var(--blob-3, color-mix(in srgb, var(--accent) 50%, #fff)); animation-duration: calc(26s * var(--m-slow)); animation-delay: -12s; }
+@keyframes m-blob { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12%, 10%) scale(1.15); } 100% { transform: translate(-8%, 14%) scale(.9); } }
+.m-blobs ~ * { position: relative; z-index: 1; }
+
+/* ---------- M26: slow zoom (Ken Burns) on a photo frame ---------- */
+.m-kenburns { overflow: hidden; }
+.m-kenburns > img, .m-kenburns > .ph { animation: m-kb calc(20s * var(--m-slow)) ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes m-kb { from { transform: scale(1); } to { transform: scale(1.14) translate(-2%, 1%); } }
+
+/* ---------- M27: rotating words (data-words) ---------- */
+.m-words { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.m-words > span { grid-area: 1 / 1; transition: transform calc(.7s * var(--m-slow)) var(--m-ease), opacity calc(.7s * var(--m-slow)) var(--m-ease); }
+.m-words > span.m-out { transform: translateY(-100%); opacity: 0; }
+.m-words > span.m-next { transform: translateY(100%); opacity: 0; }
+
+/* ---------- M29: image slider (data-slider) ---------- */
+.m-slider { position: relative; }
+.m-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--radius, 16px); }
+.m-slides::-webkit-scrollbar { display: none; }
+.m-slides > * { flex: 0 0 100%; scroll-snap-align: start; }
+.m-slider .m-arrows { position: absolute; inset: 50% 12px auto 12px; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+.m-slider .m-arrows button { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: #161614; cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5); transition: transform .3s var(--m-ease); }
+.m-slider .m-arrows button:hover { transform: scale(1.08); }
+.m-slider .m-arrows svg { width: 18px; height: 18px; }
+.m-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.m-dots button { width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: width .4s var(--m-ease), background-color .3s; }
+.m-dots button[aria-current="true"] { width: 26px; background: var(--accent); }
+
+/* ---------- M30: before / after slider (data-compare) ---------- */
+.m-compare { position: relative; overflow: hidden; border-radius: var(--radius, 16px); --pos: 50%; user-select: none; }
+.m-compare > :first-child, .m-compare > :nth-child(2) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m-compare > :nth-child(2) { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.m-compare .m-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.m-compare .m-handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #161614; display: grid; place-items: center; font: 700 15px/1 system-ui, sans-serif; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .5); }
+.m-compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.m-compare .m-tag { position: absolute; bottom: 12px; padding: 5px 10px; border-radius: 99px; background: rgba(0, 0, 0, .5); color: #fff; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.m-compare .m-tag.l { left: 12px; } .m-compare .m-tag.r { right: 12px; }
+
+/* ---------- M31: quote rotator (data-rotate) ---------- */
+.m-rotate { display: grid; }
+.m-rotate > :not(.m-dots) { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity calc(.8s * var(--m-slow)) var(--m-ease), transform calc(.8s * var(--m-slow)) var(--m-ease); visibility: hidden; }
+.m-rotate > .m-on { opacity: 1; transform: none; visibility: visible; }
+.m-rotate > .m-dots { grid-area: 2 / 1; }
+
+/* ---------- M32: swipe gallery (class m-snap on a row of cards) ---------- */
+.m-snap { display: flex; gap: var(--snap-gap, 16px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.m-snap > * { flex: 0 0 var(--snap-w, min(78%, 340px)); scroll-snap-align: start; }
+
+/* ---------- M33: stacking cards (data-stack on the parent) ---------- */
+[data-stack] > * { position: sticky; top: calc(var(--stack-top, 100px) + var(--i, 0) * 16px); }
+
+/* ---------- M34: words light up as you scroll (data-scrub) ---------- */
+.js [data-scrub] .m-sw { opacity: .22; transition: opacity .3s; }
+.js [data-scrub] .m-sw.lit { opacity: 1; }
+.reduce-motion [data-scrub] .m-sw { opacity: 1; }
+
+/* ---------- M35: shine across a button (class m-shine) ---------- */
+.m-shine { position: relative; overflow: hidden; isolation: isolate; }
+.m-shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); transform: translateX(-120%); animation: m-shine calc(3.5s * var(--m-slow)) var(--m-ease-io) infinite; }
+@keyframes m-shine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* ---------- M36: orbiting icons (class m-orbit around a centre) ---------- */
+.m-orbit { position: relative; display: grid; place-items: center; }
+.m-orbit > .m-sat { position: absolute; left: 50%; top: 50%; width: var(--sat, 44px); height: var(--sat, 44px); margin: calc(var(--sat, 44px) / -2); animation: m-orbit calc(var(--orbit-time, 16s) * var(--m-slow)) linear infinite; animation-delay: calc(var(--i, 0) * var(--orbit-time, 16s) / var(--n, 3) * -1 * var(--m-slow)); }
+.m-orbit > .m-sat > * { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--paper-2, #fff); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .4); animation: m-orbit-rev calc(var(--orbit-time, 16s) * var(--m-slow)) linear infinite; animation-delay: inherit; }
+@keyframes m-orbit { from { transform: rotate(0deg) translateX(var(--orbit-r, 120px)); } to { transform: rotate(360deg) translateX(var(--orbit-r, 120px)); } }
+@keyframes m-orbit-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+/* ---------- M37: moving gradient text (class m-gradient) ---------- */
+.m-gradient { background: linear-gradient(90deg, var(--accent), var(--brand), var(--accent)) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: m-grad calc(6s * var(--m-slow)) linear infinite; }
+@keyframes m-grad { to { background-position: -200% 0; } }
+
+/* replay helper: jump back to the start instantly */
+.m-reset, .m-reset * { transition: none !important; }
+
+/* ---------- reduce motion: everything visible and still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.reduce-motion [data-reveal], .reduce-motion [data-split] .m-w > span { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+.reduce-motion .m-row, .reduce-motion .m-blobs i, .reduce-motion .m-kenburns > *, .reduce-motion .m-shine::after, .reduce-motion .m-orbit > .m-sat, .reduce-motion .m-orbit > .m-sat > *, .reduce-motion .m-gradient, .reduce-motion .m-float, .reduce-motion .m-float-x { animation: none !important; }
+.reduce-motion [data-mark] { background-size: 100% 100% !important; }
+.reduce-motion .m-orbit > .m-sat { transform: rotate(calc(var(--i, 0) * 360deg / var(--n, 3))) translateX(var(--orbit-r, 120px)); }
+.reduce-motion .m-orbit > .m-sat > * { transform: rotate(calc(var(--i, 0) * -360deg / var(--n, 3))); }

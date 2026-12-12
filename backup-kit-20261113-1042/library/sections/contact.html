@@ -1,0 +1,21 @@
+<!-- contact: ways to reach the owner + a form. The form needs a form service (see PUBLISH.md, "Contact form").
+     Replace YOUR-FORM-ADDRESS with the address the service gives you. No form service? Delete the form and keep the links. -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact">
+    <div class="ways">
+      <span class="label" data-reveal>Contact</span>
+      <h2 id="contact-title" data-split="words">Let's talk.</h2>
+      <p class="lede" data-reveal>Tell me a little about what you're looking for. I reply within one business day.</p>
+      <a class="m-line" href="tel:+15555550100" data-reveal>(555) 555-0100</a>
+      <a class="m-line" href="mailto:hello@example.com" data-reveal>hello@example.com</a>
+    </div>
+    <form class="form" action="YOUR-FORM-ADDRESS" method="POST" data-reveal="right">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>I'm looking to<select name="topic"><option>Buy</option><option>Sell</option><option>Both</option><option>Just ask a question</option></select></label>
+      <label>Message<textarea name="message"></textarea></label>
+      <button class="btn" type="submit">Send<span class="arrow"><svg><use href="#i-arrow"/></svg></span></button>
+    </form>
+  </div>
+</section>

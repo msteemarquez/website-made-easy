@@ -1,0 +1,29 @@
+/* Website Made Easy: YOUR BRAND in one place. Claude fills this in from my-brand/brand.md.
+   Every colour and font on the site comes from here, so changing your look means changing these lines only. */
+:root {
+  /* Colours */
+  --brand: #1F3D36;        /* main brand colour: buttons, dark panels, highlights */
+  --brand-ink: #FFFFFF;    /* text that sits on the brand colour */
+  --accent: #B8895A;       /* small touches: accent words, lines, dots */
+  --ink: #171614;          /* main text */
+  --muted: #5F5B53;        /* quiet text */
+  --paper: #F4F0E8;        /* page background */
+  --paper-2: #FFFFFF;      /* cards */
+  --line: rgba(23, 22, 20, .12);
+  --dark: #141412;         /* dark sections */
+  --dark-2: #23221E;
+  --on-dark: #F4F0E8;
+  --on-dark-muted: rgba(244, 240, 232, .66);
+
+  /* Fonts: Google Fonts link goes in each page's <head> (see library/fonts.md) */
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.035em;
+  --display-case: none;     /* or uppercase */
+
+  /* Shape */
+  --radius: 22px;           /* cards and panels; 0 for a sharp, editorial look */
+  --radius-sm: 12px;
+  --pill: 999px;            /* buttons; set to var(--radius-sm) for squared buttons */
+}

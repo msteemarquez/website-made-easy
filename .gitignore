@@ -1,0 +1,6 @@
+.DS_Store
+# Built zip: recreate with tools/pack-kit.sh
+dist/
+.env
+.env.*
+.dev.vars

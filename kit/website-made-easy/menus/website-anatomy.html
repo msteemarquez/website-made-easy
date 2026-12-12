@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts of a Website | Website Made Easy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../library/tokens.css">
+<link rel="stylesheet" href="../library/base.css">
+<style>
+.top { padding-top: clamp(3rem, 7vw, 6rem); padding-bottom: 2.5rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; padding-bottom: 4rem; }
+.mock { position: sticky; top: 24px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: 0 30px 60px -40px rgba(0,0,0,.35); }
+.mock .chrome { display: flex; gap: 6px; padding: 4px 6px 10px; }
+.mock .chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.blk { position: relative; border-radius: 8px; margin-bottom: 6px; background: color-mix(in srgb, var(--paper) 80%, var(--paper-2)); display: flex; align-items: center; gap: 6px; padding: 8px; cursor: pointer; transition: outline-color .2s, background-color .2s; outline: 2px solid transparent; outline-offset: 1px; text-decoration: none; color: inherit; }
+.blk:hover, .blk.on { outline-color: var(--accent); }
+.blk .pin { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 .68rem/22px var(--font-body); text-align: center; }
+.ln { height: 6px; border-radius: 4px; background: rgba(0,0,0,.14); }
+.hero-m { height: 150px; background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 60%, #9db7c9), color-mix(in srgb, var(--accent) 50%, #f3e3cf)); flex-direction: column; align-items: flex-start; justify-content: flex-end; color: #fff; }
+.hero-m .pin { position: absolute; top: 8px; left: 8px; }
+.inner-pins { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.mini { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px 3px 3px; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--ink); font-size: .66rem; font-weight: 700; text-decoration: none; outline: 2px solid transparent; }
+.mini:hover, .mini.on { outline-color: var(--accent); }
+.mini .pin { width: 18px; height: 18px; font-size: .6rem; line-height: 18px; position: static; }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
+.cards3 span { height: 26px; border-radius: 5px; background: rgba(0,0,0,.08); }
+.dark-m { background: var(--dark); color: var(--on-dark); }
+.dark-m .ln { background: rgba(255,255,255,.2); }
+.brand-m { background: var(--brand); }
+.brand-m .ln { background: rgba(255,255,255,.3); }
+ol.parts { list-style: none; padding: 0; display: grid; gap: 10px; }
+ol.parts li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 18px; border: 1px solid var(--line); background: var(--paper-2); border-radius: 16px; scroll-margin-top: 24px; transition: border-color .2s, box-shadow .2s; }
+ol.parts li.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+ol.parts .n { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+ol.parts b { font-size: 1.1rem; }
+ol.parts .aka { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+ol.parts p { margin-top: 8px; color: var(--ink); font-size: .95rem; line-height: 1.55; }
+ol.parts .good { color: var(--muted); }
+ol.parts .good b { font-size: inherit; color: var(--ink); }
+ol.parts .sec { display: inline-block; margin-top: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.hidden-parts { padding-bottom: 5rem; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .mock { position: static; max-width: 440px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <span class="label">Website Made Easy</span>
+    <h1 style="margin-top:18px">Parts of a website.</h1>
+    <p class="lede" style="margin-top:16px">The names of every part of a page, what each one does, and what makes it work. Use these words with clients and with Claude ("add a trust bar under the hero"). Tap a part in the drawing to jump to it.</p>
+  </header>
+  <div class="layout">
+    <div class="mock" aria-label="Drawing of a web page with numbered parts">
+      <div class="chrome"><i></i><i></i><i></i></div>
+      <div class="blk" role="link" tabindex="0" data-n="1"><span class="pin">1</span>
+        <span class="inner-pins" style="flex:1;justify-content:space-between"><a class="mini" href="#p2" data-n="2"><span class="pin">2</span>Logo</a><a class="mini" href="#p3" data-n="3"><span class="pin">3</span>Menu</a></span></div>
+      <div class="blk hero-m" role="link" tabindex="0" data-n="4"><span class="pin">4</span>
+        <span class="inner-pins"><a class="mini" href="#p5" data-n="5"><span class="pin">5</span>Headline</a><a class="mini" href="#p6" data-n="6"><span class="pin">6</span>Sub</a><a class="mini" href="#p7" data-n="7"><span class="pin">7</span>Button</a></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="8"><span class="pin">8</span><span class="ln" style="flex:1"></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="9"><span class="pin">9</span><span style="flex:1;display:grid;gap:4px"><span class="ln" style="width:90%"></span><span class="ln" style="width:70%"></span></span></div>
+      <div class="blk dark-m" role="link" tabindex="0" data-n="10"><span class="pin">10</span><span class="cards3"><span style="background:rgba(255,255,255,.12)"></span><span style="background:rgba(255,255,255,.12)"></span><span style="background:rgba(255,255,255,.12)"></span></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="11"><span class="pin">11</span><span class="cards3"><span></span><span></span><span></span></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="12"><span class="pin">12</span><span style="width:46px;height:46px;border-radius:6px;background:rgba(0,0,0,.12)"></span><span style="flex:1;display:grid;gap:4px"><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+      <div class="blk dark-m" role="link" tabindex="0" data-n="13"><span class="pin">13</span><span style="flex:1;display:flex;gap:4px"><span class="ln" style="flex:1"></span><span class="ln" style="flex:1"></span><span class="ln" style="flex:1"></span><span class="ln" style="flex:1"></span></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="14"><span class="pin">14</span><span style="flex:1;display:grid;gap:4px;justify-items:center"><span class="ln" style="width:80%"></span><span class="ln" style="width:40%"></span></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="15"><span class="pin">15</span><span style="flex:1;display:grid;gap:5px"><span class="ln"></span><span class="ln"></span><span class="ln"></span></span></div>
+      <div class="blk brand-m" role="link" tabindex="0" data-n="16"><span class="pin">16</span><span style="flex:1;display:grid;gap:4px"><span class="ln" style="width:60%"></span><span class="ln" style="width:30%;height:12px;border-radius:999px;background:rgba(255,255,255,.85)"></span></span></div>
+      <div class="blk" role="link" tabindex="0" data-n="17"><span class="pin">17</span><span style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px"><span class="ln"></span><span style="display:grid;gap:3px"><span class="ln" style="height:10px;background:rgba(0,0,0,.08)"></span><span class="ln" style="height:10px;background:rgba(0,0,0,.08)"></span></span></span></div>
+      <div class="blk dark-m" role="link" tabindex="0" data-n="18" style="margin-bottom:0"><span class="pin">18</span><span style="flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px"><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"></span></span></div>
+    </div>
+    <ol class="parts"><li id="p1" data-n="1"><span class="n">1</span><div><b>Header</b><span class="aka">Also called: Top bar, navigation bar</span><p>The strip across the top with the logo, menu links and one button. It follows the visitor down the page.</p><p class="good"><b>Works when:</b> Five links or fewer. One button for the main action. Stays readable over photos.</p><span class="sec">Kit section: header</span></div></li><li id="p2" data-n="2"><span class="n">2</span><div><b>Logo</b><span class="aka">Also called: Wordmark, brand mark</span><p>The business name or symbol, top left. Clicking it goes back to the home page.</p><p class="good"><b>Works when:</b> Sharp file (SVG or large PNG). A text logo in the brand font is fine.</p><span class="sec">Kit section: header</span></div></li><li id="p3" data-n="3"><span class="n">3</span><div><b>Navigation</b><span class="aka">Also called: Menu, nav links</span><p>The links to the main pages or sections. On phones it folds into a menu button.</p><p class="good"><b>Works when:</b> Plain words people expect: About, Services, Homes, Contact.</p><span class="sec">Kit section: header</span></div></li><li id="p4" data-n="4"><span class="n">4</span><div><b>Hero</b><span class="aka">Also called: Above the fold, banner</span><p>The first full screen. Visitors decide in about 5 seconds whether to stay.</p><p class="good"><b>Works when:</b> Says who, what, where and what to do next. One strong photo or the client&#x27;s face.</p><span class="sec">Kit section: hero-photo / hero-split</span></div></li><li id="p5" data-n="5"><span class="n">5</span><div><b>Headline</b><span class="aka">Also called: H1, main heading</span><p>The biggest words on the page. There is exactly one per page.</p><p class="good"><b>Works when:</b> Under 8 words. Speaks to the customer&#x27;s goal, not the business&#x27;s.</p><span class="sec">Kit section: hero</span></div></li><li id="p6" data-n="6"><span class="n">6</span><div><b>Subheadline</b><span class="aka">Also called: Supporting line, lede</span><p>One or two sentences under the headline that add the detail.</p><p class="good"><b>Works when:</b> Who it&#x27;s for, where, and what&#x27;s different.</p><span class="sec">Kit section: hero</span></div></li><li id="p7" data-n="7"><span class="n">7</span><div><b>Call to action</b><span class="aka">Also called: CTA, main button</span><p>The button that asks for the one thing the site exists for: call, book, buy, enquire.</p><p class="good"><b>Works when:</b> Says what happens (&quot;Book a call&quot;). Same words everywhere. Repeated through the page.</p><span class="sec">Kit section: hero / cta</span></div></li><li id="p8" data-n="8"><span class="n">8</span><div><b>Trust bar</b><span class="aka">Also called: Social proof strip, logo bar</span><p>A slim row right under the hero: ratings, years, press logos, areas served.</p><p class="good"><b>Works when:</b> Only real proof. Short and calm.</p><span class="sec">Kit section: band / stats</span></div></li><li id="p9" data-n="9"><span class="n">9</span><div><b>Value statement</b><span class="aka">Also called: Intro, positioning</span><p>One big sentence on why this business, in the customer&#x27;s language.</p><p class="good"><b>Works when:</b> Answers &quot;why you?&quot; in a breath.</p><span class="sec">Kit section: statement</span></div></li><li id="p10" data-n="10"><span class="n">10</span><div><b>Services</b><span class="aka">Also called: Offers, what we do</span><p>Cards for each thing the client sells, with a line or two each.</p><p class="good"><b>Works when:</b> Three or four cards. Each links to more detail or the CTA.</p><span class="sec">Kit section: services</span></div></li><li id="p11" data-n="11"><span class="n">11</span><div><b>Featured work</b><span class="aka">Also called: Portfolio, listings, case studies</span><p>Examples: homes, projects, before and after, menus.</p><p class="good"><b>Works when:</b> Real photos, real details, each one leads to contact.</p><span class="sec">Kit section: listings / feature</span></div></li><li id="p12" data-n="12"><span class="n">12</span><div><b>About</b><span class="aka">Also called: Meet the owner, our story</span><p>The face and story behind the business.</p><p class="good"><b>Works when:</b> A real photo, a human story, a reason to trust.</p><span class="sec">Kit section: about</span></div></li><li id="p13" data-n="13"><span class="n">13</span><div><b>Process</b><span class="aka">Also called: How it works, steps</span><p>3 to 5 steps from first contact to result.</p><p class="good"><b>Works when:</b> Removes the fear of the unknown. Each step one line.</p><span class="sec">Kit section: steps</span></div></li><li id="p14" data-n="14"><span class="n">14</span><div><b>Testimonials</b><span class="aka">Also called: Reviews, client stories</span><p>Real words from real customers, with permission.</p><p class="good"><b>Works when:</b> Name, area or business, specific results. Never invented.</p><span class="sec">Kit section: quote</span></div></li><li id="p15" data-n="15"><span class="n">15</span><div><b>FAQ</b><span class="aka">Also called: Questions</span><p>The questions customers ask before buying, answered plainly.</p><p class="good"><b>Works when:</b> Handles objections: price, time, &quot;is this for me?&quot;.</p><span class="sec">Kit section: faq</span></div></li><li id="p16" data-n="16"><span class="n">16</span><div><b>Final call to action</b><span class="aka">Also called: Closing CTA, contact band</span><p>A last, bold invitation before the footer.</p><p class="good"><b>Works when:</b> Restates the offer and removes risk (free call, quick reply).</p><span class="sec">Kit section: cta</span></div></li><li id="p17" data-n="17"><span class="n">17</span><div><b>Contact</b><span class="aka">Also called: Enquiry form, booking</span><p>Phone, email, booking link and a short form.</p><p class="good"><b>Works when:</b> Few fields. Says when they&#x27;ll hear back.</p><span class="sec">Kit section: contact</span></div></li><li id="p18" data-n="18"><span class="n">18</span><div><b>Footer</b><span class="aka">Also called: Bottom of page</span><p>Contact details, links, socials, legal lines, copyright.</p><p class="good"><b>Works when:</b> Everything someone scrolling to the bottom is looking for.</p><span class="sec">Kit section: footer</span></div></li></ol>
+  </div>
+  <section class="hidden-parts">
+    <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Parts you can't see on the page</h2>
+    <p class="lede" style="margin:10px 0 24px">Clients rarely ask about these, but every finished website needs them.</p>
+    <div class="grid g3"><div class="card"><b>Page title</b><p>The words in the browser tab and the blue link on Google. Each page gets its own, under 60 characters.</p></div><div class="card"><b>Meta description</b><p>The two lines under the link on Google. Under 155 characters, says what the page offers.</p></div><div class="card"><b>Share preview</b><p>Open Graph image and text: what shows when the link is shared in a text or on Facebook.</p></div><div class="card"><b>Favicon</b><p>The little icon in the browser tab and on a phone&#x27;s home screen.</p></div><div class="card"><b>Alt text</b><p>A description of each image for people using screen readers and for Google.</p></div><div class="card"><b>Domain</b><p>The address, like yourname.com. Bought from a registrar, renewed yearly.</p></div><div class="card"><b>Hosting</b><p>Where the site files live online (Netlify, Cloudflare Pages).</p></div><div class="card"><b>SSL</b><p>The padlock (https). Free with good hosting; never launch without it.</p></div><div class="card"><b>404 page</b><p>The page people see if a link is broken. Should lead them back home.</p></div><div class="card"><b>Analytics</b><p>Counts visitors and clicks (for example Google Analytics or Plausible). Needs a privacy note.</p></div></div>
+  </section>
+</main>
+<script>
+(function () {
+  function on(n) {
+    document.querySelectorAll("[data-n]").forEach(function (el) { el.classList.toggle("on", el.dataset.n === n); });
+  }
+  document.querySelectorAll(".mock [data-n]").forEach(function (el) {
+    el.addEventListener("mouseenter", function (e) { e.stopPropagation(); on(el.dataset.n); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") el.click(); });
+    el.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var t = document.getElementById("p" + el.dataset.n); on(el.dataset.n);
+      if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    });
+  });
+  document.querySelectorAll("ol.parts li").forEach(function (li) { li.addEventListener("mouseenter", function () { on(li.dataset.n); }); });
+})();
+</script>
+</body>
+</html>

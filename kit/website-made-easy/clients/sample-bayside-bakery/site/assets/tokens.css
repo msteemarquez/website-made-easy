@@ -1,0 +1,25 @@
+/* Bayside Bakery (sample client): brand settings */
+:root {
+  --brand: #3B2A20;
+  --brand-ink: #F6EFE4;
+  --accent: #C1663A;
+  --ink: #2A1E17;
+  --muted: #6B5A4E;
+  --paper: #F6EFE4;
+  --paper-2: #FFFBF5;
+  --line: rgba(42, 30, 23, .13);
+  --dark: #2A1E17;
+  --dark-2: #3B2A20;
+  --on-dark: #F6EFE4;
+  --on-dark-muted: rgba(246, 239, 228, .7);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-case: none;
+
+  --radius: 24px;
+  --radius-sm: 14px;
+  --pill: 999px;
+}
